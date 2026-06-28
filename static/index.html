@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageTurn | Book Management Dashboard</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Shell -->
+    <div class="app-container">
+        <!-- Sidebar / Header -->
+        <header class="main-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-book-open-reader brand-icon"></i>
+                <h1>Page<span>Turn</span></h1>
+            </div>
+            <button class="btn btn-primary" id="btn-open-add-modal">
+                <i class="fa-solid fa-plus"></i> Add New Book
+            </button>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon purple-glow"><i class="fa-solid fa-books fa-fw"></i></div>
+                <div class="stat-content">
+                    <p class="stat-label">Total Books</p>
+                    <h3 class="stat-value" id="stat-total-books">0</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green-glow"><i class="fa-solid fa-dollar-sign fa-fw"></i></div>
+                <div class="stat-content">
+                    <p class="stat-label">Total Value</p>
+                    <h3 class="stat-value" id="stat-total-value">$0.00</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue-glow"><i class="fa-solid fa-user-pen fa-fw"></i></div>
+                <div class="stat-content">
+                    <p class="stat-label">Unique Authors</p>
+                    <h3 class="stat-value" id="stat-total-authors">0</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <div class="section-title">
+                <h2>Library Catalog</h2>
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search by name, author, or publisher...">
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div class="loader-container" id="loader">
+                <div class="spinner"></div>
+                <p>Loading library catalog...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="empty-state">
+                <div class="empty-illustrations">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3>Your Library is Empty</h3>
+                <p>Add some books to your bookstore catalog using the button above.</p>
+                <button class="btn btn-secondary btn-sm" id="btn-empty-add">
+                    <i class="fa-solid fa-plus"></i> Add Your First Book
+                </button>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="books-grid" id="books-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals Container -->
+    <!-- Add Book Modal -->
+    <div class="modal-overlay hidden" id="add-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add a New Book</h2>
+                <button class="btn-close-modal" id="btn-close-add-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-book-form">
+                <div class="form-group">
+                    <label for="add-title">Book Name *</label>
+                    <input type="text" id="add-title" required placeholder="e.g. Clean Code">
+                </div>
+                <div class="form-group">
+                    <label for="add-author">Author *</label>
+                    <input type="text" id="add-author" required placeholder="e.g. Robert C. Martin">
+                </div>
+                <div class="form-group">
+                    <label for="add-publisher">Publisher</label>
+                    <input type="text" id="add-publisher" placeholder="e.g. Prentice Hall">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="add-price">Price ($) *</label>
+                        <input type="number" id="add-price" step="0.01" min="0" required placeholder="e.g. 29.99">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-add">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div class="modal-overlay hidden" id="edit-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Edit Book Details</h2>
+                <button class="btn-close-modal" id="btn-close-edit-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="edit-book-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-title">Book Name</label>
+                    <input type="text" id="edit-title" placeholder="e.g. Clean Code">
+                </div>
+                <div class="form-group">
+                    <label for="edit-author">Author</label>
+                    <input type="text" id="edit-author" placeholder="e.g. Robert C. Martin">
+                </div>
+                <div class="form-group">
+                    <label for="edit-publisher">Publisher</label>
+                    <input type="text" id="edit-publisher" placeholder="e.g. Prentice Hall">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-price">Price ($)</label>
+                        <input type="number" id="edit-price" step="0.01" min="0" placeholder="e.g. 29.99">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-edit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
